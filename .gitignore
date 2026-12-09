@@ -18,6 +18,7 @@ logs/*
 datasets/*
 weights/*
 .vscode/*
+tasks/*
 
 # pytorch weights
 *.pt
