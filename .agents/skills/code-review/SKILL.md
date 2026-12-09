@@ -23,7 +23,7 @@ Multi-dimensional code review with strict quality gates for Machine Learning and
 
 ## The Five-Axis Review
 
-Every review evaluates code across these dimensions:
+Every review evaluates code across these dimensions, operate in read-only mode:
 
 ### 1. Correctness & Numerical Integrity
 

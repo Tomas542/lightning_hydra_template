@@ -21,7 +21,7 @@ Subject a proposed research hypothesis, architectural modification, dataset stra
 ## Execution Workflow
 
 ### Step 1: Parse the Pitch & Strip the Hype
-Extract the core claim from the user's idea without marketing fluff:
+Extract the core claim from the user's idea without marketing fluff, operate in read-only mode:
 - **The Bet:** What exact mechanism is supposed to drive performance gains?
 - **The Baseline:** What simpler method already solves 90% of this problem?
 - **The Cost:** What extra compute, data, or engineering complexity does this introduce?
