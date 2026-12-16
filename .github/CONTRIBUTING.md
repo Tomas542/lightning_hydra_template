@@ -25,7 +25,7 @@ Please take a moment to review this document before submitting a pull request or
 
 ### Submitting Pull Requests
 
-1. **Fork the repository** and create a new branch from `main`.
+1. **Fork the repository** and create a new branch from `master`.
 2. **Follow the project's coding style** (use pre-commit hooks).
 3. **Add tests** for new features or bug fixes, if applicable.
 4. **Update documentation** (README, docstrings, docs/, etc.) if your changes affect usage.
