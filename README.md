@@ -31,7 +31,7 @@ The directory structure looks like this:
 ```text
 ├── .agents                   <- Agent instructions and skills
 │   ├── skills                   <- Experiment, review, and research skills
-│   └── AGENTS.md                <- Instructions for coding agents
+│   └── AGENTS.md                <- Link to the root AGENTS.md
 ├── .devcontainer             <- Dev container definition
 ├── .github                   <- GitHub Actions, Dependabot, and issue templates
 ├── configs                   <- Hydra configs
@@ -75,7 +75,7 @@ The directory structure looks like this:
 ├── weights                   <- Local model weights
 ├── .env.example              <- Example environment variables
 ├── .gitignore                <- Files ignored by git
-├── AGENTS.md                 <- Link to `.agents/AGENTS.md`
+├── AGENTS.md                 <- Instructions for coding agents
 ├── Dockerfile                <- Container image
 ├── LICENSE                   <- License
 ├── pixi.lock                 <- Locked Pixi environment

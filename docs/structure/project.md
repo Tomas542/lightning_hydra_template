@@ -5,7 +5,7 @@ Sections of the repository. `README.md` has the short tree. The lists below are 
 ## Root files
 
 - `README.md` is the start page. Its sections are Getting started, Project structure, and Organizing your research.
-- `AGENTS.md` is a link to `.agents/AGENTS.md`.
+- `AGENTS.md` is the instruction file for coding agents.
 - `pyproject.toml` holds the package, Pixi, and tool settings. Its sections are in `docs/structure/pyproject.md`.
 - `prek.toml` holds the git hooks. Its sections are in `docs/structure/prek.md`.
 - `pixi.lock` is the locked environment.
@@ -19,7 +19,7 @@ Sections of the repository. `README.md` has the short tree. The lists below are 
 
 ## .agents
 
-`AGENTS.md` is the instruction file for coding agents.
+`.agents/AGENTS.md` is a link to the root `AGENTS.md`, for the tools that look for it here.
 `skills/` holds the playbooks those agents load: experiment launch, code review, refactor, research notes,
 paper drafting, documentation, checklists, commits, security, anonymization, and competitor analysis.
 
@@ -44,12 +44,13 @@ Hydra configs. `main.yaml` composes `paths`, `model`, `criterion`, `optimizer`, 
 `metrics`, `lightning_module`, `callbacks`, `logger`, `checkpoint_io`, `trainer`, and `hydra`.
 It also sets `seed`, `exp_name`, `num_classes`, `in_features`, and `ckpt_path`.
 
-- `callbacks` has `common`, `early_stopping`, and `checkpointer`.
+- `callbacks` has `common`, `early_stopping`, and `checkpointer`. The checkpointer writes into `checkpoints` in the
+  run directory.
 - `checkpoint_io` has the split checkpoint plugin.
 - `criterion` has cross-entropy.
 - `datamodule`, `lightning_module`, `metrics`, `model`, `optimizer`, `paths`, `scheduler`, and `trainer` each have a `default` config.
 - `hydra` sets the run and sweep directories to `exp_name` plus the time.
-- `logger` has the CSV logger.
+- `logger` has one named entry, `csv`, the CSV logger.
 
 ## datasets
 
@@ -91,7 +92,8 @@ The `nb-clean` hook removes empty cells and keeps outputs.
 
 Experiment code.
 
-- `train.py` runs training. A set `ckpt_path` resumes weights, optimizer state, and epoch.
+- `train.py` runs training, then tests the checkpoint with the best monitored metric.
+  A set `ckpt_path` resumes weights, optimizer state, and epoch.
 - `eval.py` loads checkpoint weights and writes `test_metrics.json` into that checkpoint directory.
 - `data` has the dataset and the Lightning datamodule.
 - `model` has the network and the Lightning module.
@@ -100,7 +102,8 @@ Experiment code.
 
 ## tests
 
-Pytest modules for data, the model, the checkpoint plugin, utils, and evaluation. `pythonpath` is `src`.
+Pytest modules for data, the model, the checkpoint plugin, utils, evaluation, and the checkpoint choice after training.
+`pythonpath` is `src`.
 
 ## weights
 
