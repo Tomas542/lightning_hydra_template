@@ -36,6 +36,7 @@ Proposed Variant     & 112.1 & \textbf{0.389} & \textbf{90.1} & 13.1 \\
 - Tone: Use objective, precise academic language (e.g., "Our experiments demonstrate a 1.7% increase in validation accuracy" instead of "Our amazing model outperforms everything").
 - LLM pitfalls: do not use common LLM generated text patterns (—, excessive boldface, citation style quirks).
 - Notation: Define mathematical notation cleanly using LaTeX syntax (e.g., $L_{\text{total}} = L_{\text{ce}} + \lambda L_{\text{reg}}$).
+- Each new sentence should start from a new line: don't split sentences across several lines, each new sentence - new line, so it would be easier for human to read.
 
 ## 3. Workflow for Outputting Drafts
 - Pull verified metrics from the logged run notes.
