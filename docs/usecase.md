@@ -64,6 +64,16 @@ There are several steps you can do to improve overall code quality:
 - Replace PyPI packages with Conda. This is the most opinionated change: Conda also ships system dependencies,
   so the environment is more platform agnostic.
   PyPI, on the other hand, lets you run the project with other tools, such as `uv` or `poetry`.
+- Add a test that composes `configs/main.yaml` and instantiates every config group.
+  The unit tests build their configs inline, so a wrong `_target_` or a broken override shows up only at launch.
+- Add a `fast_dev_run` training test.
+  `filterwarnings = error` turns two warnings into errors there: the Lightning `does not have many workers` warning and
+  the torch `scheduler.step()` deprecation warning.
+  `tests/test_train.py` filters the `GPU available but not used` warning the same way.
+- Run `pixi run -e test pytest` in `.github/workflows/ci.yml`.
+  CI runs the hooks and `zizmor`, but not the tests.
+- Drop the `notebook` environment from `site-package-path` in `[tool.pyrefly]`, or install that environment.
+  `pyrefly` warns when it is missing.
 
 For more information about the last one, you can read on [pixi site](https://pixi.prefix.dev/latest/switching_from/uv/#why-the-conda-ecosystem-matters).
 
