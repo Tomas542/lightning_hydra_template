@@ -87,8 +87,9 @@ def main(cfg: DictConfig) -> None:
 
     """
     silence_lightning_tips()
-    if cfg.get("seed"):
-        L.seed_everything(cfg.seed)
+    if cfg.get("seed") is not None:
+        # ``workers`` seeds the DataLoader workers too, so random augmentations repeat from run to run
+        L.seed_everything(cfg.seed, workers=True)
         log.info("Seed set to %s", cfg.seed)
 
     ckpt_path = resolve_ckpt_path(cfg.ckpt_path, Path(hydra.utils.get_original_cwd()))
