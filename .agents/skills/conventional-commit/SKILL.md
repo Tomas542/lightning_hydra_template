@@ -17,13 +17,13 @@ description: 'Prompt and workflow for generating conventional commit messages us
 2. Run `git diff` or `git diff --cached` to inspect changes.
 3. Stage your changes with `git add <file>`.
 4. Construct your commit message using the following XML structure.
-5. After generating your commit message, Copilot will automatically run the following command in your integrated terminal (no confirmation needed):
+5. Show the commit message to the user and wait for the confirmation that `AGENTS.md` requires before any commit. The command is:
 
 ```shell
 git commit -m "type(scope): description"
 ```
 
-6. Just execute this prompt and Copilot will handle the commit for you in the terminal.
+6. Run the command only after the user confirms.
 
 ### Commit Message Structure
 
@@ -67,6 +67,6 @@ git commit -m "type(scope): description"
 ```xml
 <final-step>
 	<cmd>git commit -m "type(scope): description"</cmd>
-	<note>Replace with your constructed message. Include body and footer if needed.</note>
+	<note>Replace with your constructed message. Include body and footer if needed. Run it only after the user confirms.</note>
 </final-step>
 ```
