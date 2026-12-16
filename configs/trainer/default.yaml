@@ -5,6 +5,8 @@ enable_model_summary: false # printing accelerator, params
 num_sanity_val_steps: 0 # debug steps at the beginning
 fast_dev_run: false # debug run
 
+# Set to false when the output is captured, for example by an agent, because the progress bar floods it
+enable_progress_bar: true
 deterministic: true
 max_epochs: 5
 plugins:
