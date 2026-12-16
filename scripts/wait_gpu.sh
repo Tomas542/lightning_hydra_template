@@ -6,8 +6,8 @@
 # Pass exactly one of --pid and --gpu. The command after -- is handed to
 # `pixi run`. CUDA_VISIBLE_DEVICES is set only for that child.
 #
-# scripts/wait_launch.sh --pid 12345 -- python -m src.train --config-name ns_codec
-# scripts/wait_launch.sh --gpu 0 -- python -m src.train --config-name suppress
+# scripts/wait_gpu.sh --pid 12345 -- python src/train.py exp_name=my_experiment
+# scripts/wait_gpu.sh --gpu 0 -- python src/train.py exp_name=my_experiment
 
 set -uo pipefail
 
@@ -23,13 +23,13 @@ die() {
 
 usage() {
     cat >&2 <<'EOF'
-Usage: scripts/wait_launch.sh (--pid PID | --gpu INDEX) -- COMMAND...
+Usage: scripts/wait_gpu.sh (--pid PID | --gpu INDEX) -- COMMAND...
 
 Wait until PID exits, or until GPU INDEX has no compute process, then run
 COMMAND through pixi on that GPU.
 
-    scripts/wait_launch.sh --pid 12345 -- python -m src.train --config-name ns_codec
-    scripts/wait_launch.sh --gpu 4 -- python -m src.train --config-name suppress
+    scripts/wait_gpu.sh --pid 12345 -- python src/train.py exp_name=my_experiment
+    scripts/wait_gpu.sh --gpu 4 -- python src/train.py exp_name=my_experiment
 EOF
 }
 
