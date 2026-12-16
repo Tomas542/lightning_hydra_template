@@ -43,6 +43,7 @@ Channels are `conda-forge` and the prefix-labs channel. The platform is `linux-6
 
 Each task takes one `path`.
 
+- `check` runs `ruff check`, `ruff format --check`, then `pyrefly check`, and changes nothing.
 - `fix` runs `ruff check {{path}} --fix`.
 - `check_fix` runs that, then `pyrefly check {{path}}`.
 - `format` runs the Ruff fix, then `ruff format {{path}}`.
@@ -82,12 +83,13 @@ Notebooks ignore `T201`, so a `print` in a cell is allowed.
 ## tool.ruff.lint
 
 `select` enables the families named in the file, from builtin shadowing (`A`) through flake8-2020 (`YTT`).
-`DOC` is selected and does nothing until Ruff preview is on.
+`DOC` is commented out: its rules are preview only in Ruff 0.17, so selecting them had no effect.
 
-`ignore` turns off a fixed list: unannotated `*args` and `**kwargs`, `Any`, a docstring on `__init__` (`D107`),
-two docstring layout rules (`D203`, `D213`), ambiguous names, non-lowercase arguments, NumPy's random module,
-`try` inside a loop, imports that are not at module top level, the `PLR09` count rules, magic-number comparisons,
-assign-before-return, asserts, and a required author or link on `TODO`.
+`ignore` turns off a fixed list: unannotated `*args` and `**kwargs`, `Any`, `COM812` because it conflicts with the
+formatter, a docstring on `__init__` (`D107`), two docstring layout rules (`D203`, `D213`), ambiguous names,
+non-lowercase arguments, NumPy's random module, `try` inside a loop, imports that are not at module top level,
+the `PLR09` count rules, magic-number comparisons, assign-before-return, asserts, and a required author or link
+on `TODO`.
 
 `task-tags` is `TODO`.
 
