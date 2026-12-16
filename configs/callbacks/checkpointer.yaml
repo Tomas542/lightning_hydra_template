@@ -1,5 +1,7 @@
 checkpointer:
   _target_: lightning.pytorch.callbacks.ModelCheckpoint
+  # Checkpoints go into the Hydra run directory, not under the logger's versioned folder
+  dirpath: ${paths.output_dir}/checkpoints
   monitor: "${callbacks.default.metric}"
   mode: "${callbacks.default.mode}"
   save_last: false
