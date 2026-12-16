@@ -55,7 +55,8 @@ You are an expert in creating and running ML experiments for this project.
 
 - Name your experiment inside `configs/main.yaml` for hydra.
 - First run linter and formatter, and only then tests.
-- Always check batch size and scheduler steps. If warm up steps >= 0.25 * total_steps, ask user if this is intended.
+- Linter and other checks would evaluate files during commit, so don't use `--no-verify` during commit without approval from user.
+- Always check batch size and scheduler steps. If `warm up steps >= 0.25 * total_steps`, ask user if this is intended.
 - After substantial changes (like new loss function) run small smoke test on a small amount of data to check fitting. Then ask before running full training.
 - Use terminal multiplexer (screen/tmux) for long training or evaluation runs.
 - Write unit tests in `tests/` directory for core functionality added to `src/` and verify they pass.
