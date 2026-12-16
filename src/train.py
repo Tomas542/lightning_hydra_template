@@ -7,7 +7,7 @@ import hydra
 import lightning.pytorch as L
 from omegaconf import DictConfig
 
-from utils import get_callbacks, get_metrics, resolve_ckpt_path, silence_lightning_tips
+from utils import get_callbacks, get_loggers, get_metrics, resolve_ckpt_path, silence_lightning_tips
 
 log = logging.getLogger(__name__)
 
@@ -28,12 +28,12 @@ def main(cfg: DictConfig) -> None:
         L.seed_everything(cfg.seed)
         log.info("Seed set to %s", cfg.seed)
 
-    logger = hydra.utils.instantiate(cfg.logger)
+    loggers = get_loggers(cfg.logger)
     callbacks = get_callbacks(cfg.callbacks)
     metrics = get_metrics(cfg.metrics)
     lightning_module = hydra.utils.instantiate(cfg.lightning_module, metrics=metrics)
     datamodule = hydra.utils.instantiate(cfg.datamodule)
-    trainer: L.Trainer = hydra.utils.instantiate(cfg.trainer, logger=logger, callbacks=callbacks)
+    trainer: L.Trainer = hydra.utils.instantiate(cfg.trainer, logger=loggers, callbacks=callbacks)
     ckpt_path = resolve_ckpt_path(cfg.get("ckpt_path"), Path(hydra.utils.get_original_cwd()))
     if ckpt_path is None:
         log.info("Starting from randomly initialized weights")

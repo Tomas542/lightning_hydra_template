@@ -1,4 +1,6 @@
-_target_: lightning.pytorch.loggers.csv_logs.CSVLogger
-save_dir: "${paths.output_dir}"
-name: "csv/"
-prefix: ""
+# Each entry is one logger. The shared settings, when they appear, go into the `default` node
+csv:
+  _target_: lightning.pytorch.loggers.csv_logs.CSVLogger
+  save_dir: "${paths.output_dir}"
+  name: "csv/"
+  prefix: ""

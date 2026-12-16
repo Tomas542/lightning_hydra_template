@@ -12,7 +12,7 @@ from omegaconf import DictConfig
 from torch import Tensor
 
 from plugins.split_checkpoint import SplitCheckpointIO, _checkpoint_dir
-from utils import get_callbacks, get_metrics, resolve_ckpt_path, silence_lightning_tips
+from utils import get_callbacks, get_loggers, get_metrics, resolve_ckpt_path, silence_lightning_tips
 
 log = logging.getLogger(__name__)
 
@@ -95,14 +95,14 @@ def main(cfg: DictConfig) -> None:
     if ckpt_path is None:
         message = "Set ckpt_path to a split checkpoint before evaluation."
         raise ValueError(message)
-    logger = hydra.utils.instantiate(cfg.logger)
+    loggers = get_loggers(cfg.logger)
     callbacks = get_callbacks(cfg.callbacks)
     metrics = get_metrics(cfg.metrics)
     lightning_module = hydra.utils.instantiate(cfg.lightning_module, metrics=metrics)
     checkpoint_io = cast("SplitCheckpointIO", hydra.utils.instantiate(cfg.checkpoint_io))
     load_weights(lightning_module, checkpoint_io, ckpt_path)
     datamodule = hydra.utils.instantiate(cfg.datamodule)
-    trainer: L.Trainer = hydra.utils.instantiate(cfg.trainer, logger=logger, callbacks=callbacks)
+    trainer: L.Trainer = hydra.utils.instantiate(cfg.trainer, logger=loggers, callbacks=callbacks)
 
     results = trainer.test(model=lightning_module, datamodule=datamodule)
     metrics_path = save_test_metrics(ckpt_path, cast("list[dict[str, Any]]", results))
