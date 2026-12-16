@@ -9,15 +9,15 @@ description: Conducts multi-axis code review for Python, PyTorch, and ML researc
 
 Multi-dimensional code review with strict quality gates for Machine Learning and Python projects. Every change gets reviewed before merge — no exceptions. Review covers five axes: correctness (including tensor/numerical verification), readability, architecture, security, and performance.
 
-**The approval standard:** Approve a change when it definitely improves overall code health and research reproducibility, even if it isn't perfect. Don't block a change because it isn't exactly how you would have written it. If it improves the codebase and follows the project's conventions (`Python 3.12`, `torch==2.7.1`, `transformers==5.16.0`, `Hydra`, `Pixi`), approve it.
+**The approval standard:** Approve a change when it definitely improves overall code health and research reproducibility, even if it isn't perfect. Don't block a change because it isn't exactly how you would have written it. If it improves the codebase and follows the project's conventions (`Python 3.12`, `torch==2.7.1`, `Hydra`, `Pixi`), approve it.
 
 ## When to Use
 
-- Before merging any PR or change into `src/`, `configs/`, or `test/`
+- Before merging any PR or change into `src/`, `configs/`, or `tests/`
 - After completing a feature implementation or new model architecture
 - When another agent or model produced code you need to evaluate
 - When refactoring existing dataset pipelines, training loops, or loss functions
-- After any bug fix (review both the fix and the regression test in `test/`)
+- After any bug fix (review both the fix and the regression test in `tests/`)
 
 ---
 
@@ -52,7 +52,7 @@ Can another researcher (or agent) understand this model or training loop without
 
 Does the change fit the system's design and modular repository setup?
 
-- Does it follow project conventions (`src/` for source, `configs/` for Hydra YAML configs, `test/` for pytest)?
+- Does it follow project conventions (`src/` for source, `configs/` for Hydra YAML configs, `tests/` for pytest)?
 - Are hyperparameters passed via Hydra configuration files instead of being hardcoded in `src/`?
 - Is feature extraction or dataset transformation logic decoupled from the model architecture?
 - Are dependencies flowing in the right direction (e.g., models do not import from high-level training scripts)?
@@ -119,9 +119,9 @@ Small, focused changes are easier to review, faster to merge, and safer to deplo
 - What configuration files or dataset loaders are affected?
 - What is the expected metric or performance impact?
 
-### Step 2: Review the Tests First (`test/`)
+### Step 2: Review the Tests First (`tests/`)
 
-- Do unit tests exist in `test/` for core functionality added to `src/`?
+- Do unit tests exist in `tests/` for core functionality added to `src/`?
 - Do tests verify tensor shapes, gradient flow, and loss values?
 - Would tests catch a regression if tensor indices or shapes changed?
 - *Mutation Test:* Mentally or temporarily swap an index, drop a mask, or change a sign in the forward pass and check if pytest fails. If tests stay green, flag the missing test case.
@@ -168,7 +168,7 @@ Check project compliance:
 - [ ] Tensor shapes, backward passes, and loss calculations are mathematically correct
 - [ ] Seeding and determinism are strictly preserved
 - [ ] Edge cases (empty batches, sequence truncation, NaN values) are handled
-- [ ] Unit tests added under `test/` for new core functionality in `src/`
+- [ ] Unit tests added under `tests/` for new core functionality in `src/`
 
 ### Readability & Python Quality
 - [ ] Type annotations (Python 3.12) present for arguments and return values
@@ -178,7 +178,7 @@ Check project compliance:
 
 ### Architecture & Repository Conventions
 - [ ] Hyperparameters located in `configs/`, code located in `src/`
-- [ ] Modular code structure maintained (e.g., `src/models/`, `src/data/`)
+- [ ] Modular code structure maintained (e.g., `src/model/`, `src/data/`)
 - [ ] No hardcoded paths, local environment variables, or proxies in tracking files
 
 ### Security & Safety

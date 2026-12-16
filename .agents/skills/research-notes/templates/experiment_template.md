@@ -3,7 +3,7 @@
 **Experiment Name:** [Insert Unique Name]
 **Date:** YYYY-MM-DD
 **Log dir:** `logs/runs/{date}/{exp_name}`
-**Config Hash:** [Insert Hash]
+**Config:** `.hydra/config.yaml` that Hydra saves in the log dir
 
 ---
 
@@ -14,7 +14,7 @@
 ---
 
 ## 2. Configuration & Overrides
-- **Hyra log dir:** `logs/runs/{date}/{exp_name}`
+- **Hydra log dir:** `logs/runs/{date}/{exp_name}`
 - **Modified Overrides:**
   - `model.architecture = ...`
   - `optimizer.lr = ...`

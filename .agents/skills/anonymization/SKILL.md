@@ -72,7 +72,7 @@ The following items were identified during the automated repository audit and re
 ## 1. Non-English Comments / Localized Text
 
 - [ ] `src/data/loader.py:45` — Comment in Cyrillic: `# TODO: дописать проверку сэмплов`
-- [ ] `src/models/audio.py:112` — Log message in local language
+- [ ] `src/model/audio.py:112` — Log message in local language
 
 ## 2. Personal Identifiers & Nicknames
 

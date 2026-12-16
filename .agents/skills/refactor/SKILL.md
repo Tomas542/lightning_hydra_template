@@ -13,7 +13,7 @@ Improve machine learning code structure, readability, and reproducibility withou
 ## When to Use
 Use this skill when:
 
-- Training scripts (`train.py`), data pipelines, or model definitions (`src/models/`) become bloated or hard to debug.
+- Training scripts (`train.py`), data pipelines, or model definitions (`src/model/`) become bloated or hard to debug.
 - Code smells make it difficult to introduce new loss functions, augmentations, or architectures.
 - User asks to clean up model code, modularize training loops, or improve type annotations in research code.
 
@@ -22,7 +22,7 @@ Use this skill when:
 ### The Golden Rules
 
 1. Numerical Equivalence is Preserved - Refactoring must not alter forward/backward passes, random seeding, or metric outcomes unless explicitly intended.
-2. Small Steps & Smoke Tests - Make tiny changes and run quick smoke tests (src/train.py trainer.fast_dev_run=True) or unit tests (pytest) after each step.
+2. Small Steps & Smoke Tests - Make tiny changes and run quick smoke tests (`pixi run python src/train.py trainer.fast_dev_run=True`) or unit tests (`pixi run -e test pytest`) after each step.
 3. Version Control - Commit before and after each safe state.
 4. Isolate Randomness - Ensure seeding (torch.manual_seed, np.random.seed) remains intact across refactored utility modules.
 
@@ -318,7 +318,7 @@ Introducing Type Safety for PyTorch Tensors
 
 ### Structure & Reproducibility
 
-[ ] Code organized logically (`src/models/`, `src/data/`, `src/utils/`)
+[ ] Code organized logically (`src/model/`, `src/data/`, `src/utils/`)
 [ ] Random seed reproducibility verified across refactored modules
 [ ] Configuration management handled cleanly via Hydra or dataclasses
 

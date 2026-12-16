@@ -13,7 +13,7 @@ Document decisions, not just code. The most valuable documentation in ML researc
 
 - Making a significant architectural decision (e.g., switching from RNN to Transformer, adopting PyTorch Lightning or Hydra)
 - Choosing between competing approaches (e.g., loss functions, tokenization strategies, audio feature extraction parameters)
-- Adding or changing a shared API (`src/models/`, `src/data/`)
+- Adding or changing a shared API (`src/model/`, `src/data/`)
 - Shipping a new model variant or dataset processing pipeline
 - Onboarding new collaborators or AI agents to the project
 - When you find yourself explaining the same training gotcha or preprocessing constraint repeatedly
@@ -188,12 +188,12 @@ pixi install
 
 ## Architecture
 
-Brief overview of `src/` (source code), `configs/` (Hydra YAMLs), `test/` (pytest), and `docs/` (research notes and ADRs)
+Brief overview of `src/` (source code), `configs/` (Hydra YAMLs), `tests/` (pytest), and `docs/` (research notes and ADRs)
 
 ## Documentation for Agents
 
 Special consideration for AI agent context:
-- AGENTS.md — Global rules, tech stack (Python 3.12, torch==2.7.1, transformers==5.16.0, Hydra, Pixi), and file structure.
+- AGENTS.md — Global rules, tech stack (Python 3.12, torch==2.7.1, Hydra, Pixi), and file structure.
 - Skills (`.agents/skills/`) — Modular operational playbooks loaded on demand.
 - ADRs — Prevent agents from re-litigating past architectural or modeling decisions.
 - Inline gotchas — Prevent agents from introducing tensor dimension mismatches or numerical instability.

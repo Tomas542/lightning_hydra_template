@@ -8,9 +8,10 @@ description: Use when setting up, configuring, dry-running, or launching machine
 This skill defines the workflow for creating, configuring, and verifying machine learning experiments before full execution.
 
 ## 1. Hydra Configuration Rules
-- All experiment configurations must live under `configs/` and be modularized (e.g., `configs/model/`, `configs/data/`, `configs/trainer/`).
+- All experiment configurations must live under `configs/` and be modularized (e.g., `configs/model/`, `configs/datamodule/`, `configs/trainer/`).
 - Main experiment entry point configuration must be named/updated inside `configs/main.yaml`.
 - Do **not** hardcode hyperparameters (learning rates, batch sizes, seeds) inside `src/`. Pass all hyperparameter variables through Hydra configs.
+- Override a key that is not in the config with a `+` prefix, for example `+trainer.max_time=01:00:00:00`.
 
 ## 2. Determinism & Seeding
 Every launch script must explicitly enforce reproducibility. Set random seeds at the start of the execution script:
@@ -49,7 +50,7 @@ pixi run -e dev check_fix <path_to_modified_files>
 Run a short sanity check on a tiny slice of data or 1–2 epochs/steps to verify loss computation, gradient backpropagation, and memory allocation:
 
 ```shell
-pixi run python src/train.py trainer.fast_dev_run=True
+pixi run python src/train.py trainer.fast_dev_run=True trainer.enable_progress_bar=false
 ```
 ## Launch Confirmation
 

@@ -21,7 +21,7 @@ When writing or updating a research note, follow this structure:
 **Experiment Name:** [Insert Unique Name]
 **Date:** YYYY-MM-DD
 **Log dir:** `logs/runs/{date}/{exp_name}`
-**Config Hash:** [Insert Hash]
+**Config:** `.hydra/config.yaml` that Hydra saves in the log dir
 
 ## 1. Objective & Hypothesis
 - **Goal:** Clear description of what is being tested.
@@ -49,7 +49,7 @@ Include key metrics evaluated during or after the run (loss, accuracy, F1, laten
 
 ## 3. Metric Extraction Guidelines
 
-- Extract values directly from output logs, tackio, or evaluation JSON outputs.
+- Extract values directly from output logs, trackio, or evaluation JSON outputs.
 - Never estimate or fabricate metrics if a run timed out or failed; explicitly note interrupted runs as Incomplete/Failed.
 - Always compare metrics against a specified baseline run.
 

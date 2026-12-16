@@ -48,7 +48,7 @@ Evaluate the idea across five failure dimensions:
 
 5. **Real-World & Robustness Failure Modes**
    - What happens under distribution shift, noisy inputs, edge cases, or adversarial perturbations?
-   - Does it violate any methodological or ethical sanity checks (refer to `docs/ethics/reforms-framework.md` if present)?
+   - Does it violate any methodological or ethical sanity checks (refer to `docs/ai-ethics/reforms-framework.md` if present)?
 
 ### Step 3: Deliver the Roast & Survival Plan
 Structure the critique candidly—direct, sharp, and technically grounded, never vague or overly polite:

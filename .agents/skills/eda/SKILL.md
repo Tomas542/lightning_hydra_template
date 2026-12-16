@@ -38,8 +38,8 @@ Audit split parity and potential leakage:
 - **Split Leakage & Group Overlap:** Check for exact duplicate IDs/hashes and verify whether grouping keys (such as speaker, source file, or session) leak across `train`, `val`, and `test`.
 
 ### Step 4: Write Reproducible Script & Log Findings
-1. Keep EDA logic in a clean notebook under `notebook/` (using `pandas`, `numpy`, `scipy.stats`, and `matplotlib`/`seaborn` within the `pixi` environment) rather than mutating raw data.
-2. Save generated plots (such as split length boxplots) to a deterministic output folder and record tables, observations, and action items in `docs/notes/eda-<dataset>.md` (aligned with `docs/ethics/reforms-framework.md` if present).
+1. Keep EDA logic in a clean notebook under `notebook/` (using `pandas`, `numpy`, `scipy.stats`, and `matplotlib`/`seaborn` within the `pixi` environment) rather than mutating raw data. `pandas`, `scipy`, `matplotlib`, and `seaborn` are not installed in this template, so ask the user before adding them to `pyproject.toml`.
+2. Save generated plots (such as split length boxplots) to a deterministic output folder and record tables, observations, and action items in `docs/notes/eda-<dataset>.md` (aligned with `docs/ai-ethics/reforms-framework.md` if present).
 
 ---
 

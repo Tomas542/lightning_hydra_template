@@ -19,8 +19,8 @@ Use this skill when
 
 ## AI Ethics and Checks
 
-Ensure adherence to our governance frameworks stored in `docs/ethics/`:
+Ensure adherence to our governance frameworks stored in `docs/ai-ethics/`:
 
-- **Data Stewardship:** Verify compliance against `docs/ethics/fair-principles.md`.
-- **Methodological Rigor:** Check evaluation and leakage controls using `docs/ethics/reforms-framework.md`.
-- **Responsible AI & Impact:** Complete the relevant sections of `docs/ethics/open-ethics-canvas.md`.
+- **Data Stewardship:** Verify compliance against `docs/ai-ethics/fair-principles.md`.
+- **Methodological Rigor:** Check evaluation and leakage controls using `docs/ai-ethics/reforms-framework.md`.
+- **Responsible AI & Impact:** Complete the relevant sections of `docs/ai-ethics/open-ethics-canvas.md`.

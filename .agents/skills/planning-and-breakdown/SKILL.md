@@ -26,7 +26,7 @@ Decompose research hypotheses, experimental pipelines, and codebase changes into
 Before writing any code or modifying configs, operate in read-only mode:
 
 - Read the spec, existing configs (`configs/`), and relevant modules (`src/`, `tests/`)
-- Identify existing patterns, Hydra conventions, and environment setup (`pixi.toml`)
+- Identify existing patterns, Hydra conventions, and environment setup (`pyproject.toml`)
 - Map dependencies across data, modeling, training, and evaluation components
 - Note methodological risks (e.g., leakage vectors, compute bottlenecks, missing baselines)
 
@@ -97,8 +97,8 @@ Each task follows this structure, whether written to `tasks/{date-name}/todo.md`
 - [ ] [Specific, testable condition or invariant]
 
 **Verification:**
-- [ ] Static checks pass: [e.g., `pixi run ruff check` / `pixi run mypy`]
-- [ ] Tests / dry-run pass: [e.g., `pixi run pytest tests/...` or `trainer.fast_dev_run=True`]
+- [ ] Static checks pass: [e.g., `pixi run -e dev check <path>`]
+- [ ] Tests / dry-run pass: [e.g., `pixi run -e test pytest tests/...` or `trainer.fast_dev_run=True`]
 - [ ] Artifact / scientific check: [e.g., no split leakage, expected tensor shapes, metrics/hashes logged]
 
 **Dependencies:** [Task numbers this depends on, or "None"]
@@ -125,7 +125,7 @@ Add explicit checkpoints to the task list target:
 
 ```markdown
 ## Checkpoint: After Tasks 1-3
-- [ ] Static checks (`ruff` / `mypy`) and unit tests pass
+- [ ] Static checks (`ruff` / `pyrefly`) and unit tests pass
 - [ ] End-to-end smoke test (`fast_dev_run=True` or single-batch overfit) succeeds without errors
 - [ ] No train/val/test leakage or silent config drift introduced
 - [ ] Review findings and metrics with human before launching full training
@@ -254,7 +254,7 @@ Before starting implementation, confirm:
 * [ ] Data splits, leakage checks, and baselines precede proposed method ablations
 * [ ] Tasks are recorded in `tasks/{date-name}/todo.md` (or the designated tracker) without overwriting incomplete plans
 * [ ] Checkpoints separate major experimental phases
-* [ ] Governance applicability (`docs/ethics/reforms-framework.md`, `fair-principles.md`, `open-ethics-canvas.md`) is considered for evaluation and artifact steps
+* [ ] Governance applicability (`docs/ai-ethics/reforms-framework.md`, `fair-principles.md`, `open-ethics-canvas.md`) is considered for evaluation and artifact steps
 * [ ] The human has reviewed and approved the plan
 
 ## See Also
