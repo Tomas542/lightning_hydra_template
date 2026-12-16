@@ -1,5 +1,6 @@
 """Tests for the linear model and its Lightning module."""
 
+import logging
 from types import SimpleNamespace
 from typing import Any, cast
 
@@ -38,16 +39,18 @@ def _module() -> DummyLightningModule:
     )
 
 
-def _attach(module: DummyLightningModule, datamodule: object, max_epochs: int) -> None:
+def _attach(module: DummyLightningModule, datamodule: object, max_epochs: int, world_size: int = 1) -> None:
     """Point the module at the datamodule that sizes its schedule.
 
     Args:
         module (DummyLightningModule): Module under test.
         datamodule (object): Object with the attributes the schedule reads.
         max_epochs (int): Epoch count used to size the schedule.
+        world_size (int): Number of processes the schedule is sized for.
 
     """
-    module.trainer = SimpleNamespace(datamodule=datamodule, max_epochs=max_epochs)  # type: ignore[assignment]
+    fake_trainer = SimpleNamespace(datamodule=datamodule, max_epochs=max_epochs, world_size=world_size)
+    module.trainer = fake_trainer  # type: ignore[assignment]
 
 
 def test_model_maps_a_batch_to_class_logits() -> None:
@@ -99,6 +102,34 @@ def test_configure_optimizers_accepts_a_schedule_longer_than_warmup() -> None:
     assert isinstance(optimizers[0], torch.optim.Adam)
     assert schedulers[0]["interval"] == "step"
     assert isinstance(schedulers[0]["scheduler"], torch.optim.lr_scheduler.SequentialLR)
+
+
+@pytest.mark.parametrize(("world_size", "expected_steps"), [(1, 30), (2, 15)])
+def test_configure_optimizers_sizes_the_schedule_for_the_world_size(
+    caplog: pytest.LogCaptureFixture,
+    world_size: int,
+    expected_steps: int,
+) -> None:
+    """Each process fits its share of the training set, so more processes mean fewer scheduled steps."""
+    module = _module()
+    datamodule = DummyDataModule(
+        batch_size=4,
+        num_workers=0,
+        pin_memory=False,
+        train_samples=40,
+        val_samples=4,
+        test_samples=4,
+        in_features=4,
+        num_classes=2,
+    )
+    datamodule.setup("fit")
+    _attach(module, datamodule, max_epochs=3, world_size=world_size)
+
+    with caplog.at_level(logging.INFO, logger="model.lightning_model"):
+        module.configure_optimizers()
+
+    assert f"Scheduler total_steps={expected_steps} " in caplog.text
+    assert f"world_size={world_size}," in caplog.text
 
 
 def test_configure_optimizers_rejects_a_warmup_that_covers_the_run() -> None:

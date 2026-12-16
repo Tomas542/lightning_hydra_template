@@ -184,8 +184,8 @@ class DummyLightningModule(L.LightningModule):
     def _init_scheduler(self, optimizer: optim.Optimizer) -> optim.lr_scheduler.SequentialLR:
         """Build a linear warmup followed by cosine decay.
 
-        The optimizer's base learning rate is the warmup peak. The schedule length is the number of optimizer steps in
-        the fit: training-set length divided by the batch size, then multiplied by ``max_epochs``.
+        The optimizer's base learning rate is the warmup peak. The schedule covers the optimizer steps one process
+        takes in the fit, see ``_optimizer_steps``.
 
         Args:
             optimizer (optim.Optimizer): Optimizer whose learning rate is scheduled.
@@ -216,9 +216,11 @@ class DummyLightningModule(L.LightningModule):
         )
 
     def _optimizer_steps(self) -> int:
-        """Count optimizer steps from the training set, batch size, and ``max_epochs``.
+        """Count one process's optimizer steps from the training set, batch size, world size, and ``max_epochs``.
 
-        The training loader drops a partial last batch, so one epoch is ``len(train_dataset) // batch_size``.
+        The training loader drops a partial last batch, so one epoch is ``len(train_dataset) // batch_size`` steps on
+        one process. Lightning's distributed sampler splits the training set across the ``world_size`` processes, so
+        each of them takes ``len(train_dataset) // (batch_size * world_size)`` steps per epoch.
 
         Returns:
             Optimizer steps the warmup-cosine schedule should cover.
@@ -239,10 +241,15 @@ class DummyLightningModule(L.LightningModule):
         if train_dataset is None or not isinstance(batch_size, int) or batch_size < 1:
             message = "The datamodule must provide train_dataset and a positive batch_size."
             raise TypeError(message)
-        steps_per_epoch = len(train_dataset) // batch_size
+        world_size = self.trainer.world_size
+        samples_per_step = batch_size * world_size
+        steps_per_epoch = len(train_dataset) // samples_per_step
         epochs = self.trainer.max_epochs
         if steps_per_epoch < 1 or not isinstance(epochs, int) or epochs < 1:
-            message = "The training set, batch size, and max_epochs must yield at least one optimizer step per epoch."
+            message = (
+                "The training set, batch size, world size, and max_epochs must yield at least one optimizer step "
+                "per epoch."
+            )
             raise ValueError(message)
         total_steps = steps_per_epoch * epochs
         warmup_steps = int(self.scheduler_cfg.warmup_steps)
@@ -250,10 +257,11 @@ class DummyLightningModule(L.LightningModule):
             message = "warmup_steps must be shorter than the optimizer steps derived from the training set."
             raise ValueError(message)
         log.info(
-            "Scheduler total_steps=%s (samples=%s, batch_size=%s, epochs=%s)",
+            "Scheduler total_steps=%s (samples=%s, batch_size=%s, world_size=%s, epochs=%s)",
             total_steps,
             len(train_dataset),
             batch_size,
+            world_size,
             epochs,
         )
         return total_steps
