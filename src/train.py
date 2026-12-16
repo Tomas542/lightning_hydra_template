@@ -5,6 +5,7 @@ from pathlib import Path
 
 import hydra
 import lightning.pytorch as L
+from lightning.pytorch.callbacks import ModelCheckpoint
 from omegaconf import DictConfig
 
 from utils import get_callbacks, get_loggers, get_metrics, resolve_ckpt_path, silence_lightning_tips
@@ -12,9 +13,31 @@ from utils import get_callbacks, get_loggers, get_metrics, resolve_ckpt_path, si
 log = logging.getLogger(__name__)
 
 
+def best_model_path(trainer: L.Trainer) -> str | None:
+    """Return the checkpoint the ``ModelCheckpoint`` callback scored best.
+
+    Args:
+        trainer (L.Trainer): Fitted trainer.
+
+    Returns:
+        Path Lightning recorded for the best checkpoint. It is ``None`` when no such callback is attached or nothing
+        was saved, and the test loop then uses the weights in memory.
+
+    """
+    callback = trainer.checkpoint_callback
+    if not isinstance(callback, ModelCheckpoint):
+        log.info("No ModelCheckpoint callback is attached, testing the weights in memory")
+        return None
+    if not callback.best_model_path:
+        log.info("No checkpoint was saved, testing the weights in memory")
+        return None
+    log.info("Testing the best checkpoint %s", callback.best_model_path)
+    return callback.best_model_path
+
+
 @hydra.main(version_base="1.3", config_path="../configs", config_name="main.yaml")
 def main(cfg: DictConfig) -> None:
-    """Fit the model and run the test loop.
+    """Fit the model, then test the checkpoint with the best monitored metric.
 
     A set ``ckpt_path`` resumes training from that split checkpoint. Weights, optimizer state, and epoch progress are
     restored. ``max_epochs`` still comes from this run's config.
@@ -42,7 +65,7 @@ def main(cfg: DictConfig) -> None:
         log.info("Resuming from %s", ckpt_path)
 
     trainer.fit(model=lightning_module, datamodule=datamodule, ckpt_path=ckpt_path)
-    trainer.test(model=lightning_module, datamodule=datamodule)
+    trainer.test(model=lightning_module, datamodule=datamodule, ckpt_path=best_model_path(trainer))
 
 
 if __name__ == "__main__":
